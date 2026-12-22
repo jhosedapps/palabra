@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pa'labra: diccionario pa' leer</title>
+<meta name="description" content="Diccionario gratis en español para lectores de manga, manhwa y novelas: jerga de cada país, términos japoneses y coreanos, y palabras conjugadas. Funciona sin internet.">
+<meta name="theme-color" content="#5b3df5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2050" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_419">
+<meta property="og:site_name" content="Pa'labra">
+<meta property="og:title" content="Pa'labra: diccionario pa' leer">
+<meta property="og:description" content="Jerga de cada país, manga, manhwa, novelas y español de todos los días. Gratis y sin internet.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><div class="brand"><svg viewBox="0 0 120 120" width="34" height="34" aria-hidden="true" style="vertical-align:-6px;margin-inline-end:10px;border-radius:9px"><rect width="120" height="120" rx="26" fill="#5b3df5"/><g transform="translate(-1 6)"><path d="M26 22h33c15 0 26 11 26 25.5S74 73 59 73H46v25H26z M46 39v17h12c5 0 8.5-3.6 8.5-8.5S63 39 58 39z" fill="#fff" fill-rule="evenodd"/><path d="M100 12c7.6 0 12 5.7 12 13 0 10.6-7.6 18.6-17.4 21.8l-2.3-4.1c5-2.3 8.4-5.9 9.1-10.2-5.7-.2-9.6-4.1-9.6-9.5 0-6 3.9-11 8.2-11z" fill="#ffcf4a"/></g></svg>Pa'labra<span>.</span></div><button class="lnk" id="goCred">Créditos</button></div>
+    <div class="sbox" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-owns="sug">
+      <input id="q" type="search" placeholder="Busca una palabra: fui, parcero, senpai…" aria-label="Buscar palabra" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <div id="sug" role="listbox" hidden></div>
+    </div>
+    <p class="tip" id="tip">Después de la primera visita funciona sin internet. Entiende palabras conjugadas, como «fui», y busca al revés: escribe «amigo» y verás cómo se dice en cada país.</p>
+    <div class="loader" id="load"><i></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-buscar">
+    <div id="ficha" hidden></div>
+    <div id="inicio">
+      <div class="racha" id="racha" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5 5.8 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.2-5 .2 1.6 1 2.7 2.3 3.1C11 8.5 11.3 5 12 2z"/></svg><div><b id="rachaN"></b><small id="rachaT"></small></div></div>
+      <button class="pdd" id="pdd" hidden></button>
+      <h4 id="hisH" hidden>Buscadas hace poco</h4>
+      <div class="chips" id="hisMini"></div>
+      <h4>Para empezar</h4>
+      <div class="chips" id="semillas"></div>
+      <div class="soon" style="margin-top:28px"><b>¿Lees manga, manhwa o novelas?</b><p class="meta" style="margin:6px 0 0">Prueba <a href="https://leer.beltec.me/" target="_blank" rel="noopener">Pa'leer</a>, nuestro lector: abre tus archivos y toca cualquier palabra para ver qué significa, con este mismo diccionario.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-explorar" hidden>
+    <h2>Explorar</h2>
+    <p class="meta">Palabras por tema y por país. Toca uno para ver sus palabras.</p>
+    <h4>Tema</h4><div class="chips" id="temas"></div>
+    <h4>País</h4><div class="chips" id="paises"></div>
+    <div class="row" style="margin-top:14px"><label class="sw"><input type="checkbox" id="ocVul"> Ocultar palabras vulgares</label></div>
+    <h4 id="exH" hidden></h4>
+    <ul class="list" id="exList"></ul>
+  </section>
+
+  <section class="view" id="v-jugar" hidden>
+    <h2>Jugar</h2>
+    <div id="gMenu">
+      <p class="meta">Diez preguntas con 10 segundos cada una. Si aciertas ganas 100 puntos, y hasta 100 más si respondes rápido.</p>
+      <div class="list" style="margin-top:14px">
+        <button class="pdd" data-game="pais"><small>Jerga latina</small><b style="font-size:30px">¿De qué país es?</b><span>Te muestro una palabra y eliges dónde se dice.</span><em id="best-pais"></em></button>
+        <button class="pdd" data-game="ono"><small>Manga y manhwa</small><b style="font-size:30px">¿Qué onomatopeya es?</b><span>Te muestro qué suena y eliges la onomatopeya.</span><em id="best-ono"></em></button>
+        <button class="pdd" data-game="def"><small>Todo el diccionario propio</small><b style="font-size:30px">¿Qué significa?</b><span>Te muestro una palabra y eliges su definición.</span><em id="best-def"></em></button>
+      </div>
+    </div>
+    <div id="gPlay" hidden></div>
+  </section>
+
+  <section class="view" id="v-mis-palabras" hidden>
+    <h2>Mis palabras</h2>
+    <h4>Favoritas</h4>
+    <ul class="list" id="favList"></ul>
+    <h4>Historial</h4>
+    <ul class="list" id="hisList"></ul>
+    <div class="row" style="margin-top:12px"><button id="hisClr">Borrar historial</button></div>
+    <h4>¿Falta una palabra?</h4>
+    <p class="meta" style="margin:0 0 10px">Proponla y Jhosed la revisa. Las aprobadas aparecen para todos en la siguiente actualización.</p>
+    <button class="pri" data-propose="">Proponer una palabra</button>
+  </section>
+
+  <section class="view cred" id="v-creditos" hidden>
+    <h2>Créditos</h2>
+    <p><b>Definiciones generales:</b> <a href="https://es.wiktionary.org" target="_blank" rel="noopener">Wikcionario en español</a>, de sus autores, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Esa parte del diccionario se comparte con la misma licencia, y cada ficha enlaza a su página.</p>
+    <p><b>Frases de ejemplo:</b> <a href="https://tatoeba.org/es" target="_blank" rel="noopener">Tatoeba</a>, con licencia CC BY 2.0 FR. Cada frase muestra su autor y enlaza a su página.</p>
+    <p><b>Lista de palabras más usadas:</b> FrequencyWords de Hermit Dave (subtítulos de OpenSubtitles 2018).</p>
+    <p><b>Palabras propias</b> (manga, manhwa, novela china, chat, juegos y jerga por país): escritas por Jhosed, sin copiar de la RAE ni de diccionarios comerciales.</p>
+    <p><b>Términos japoneses</b> (escritura original; las definiciones son propias): <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMdict</a>, del Electronic Dictionary Research and Development Group (EDRDG), con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+    <p><b>Términos coreanos</b> (escritura original; las definiciones son propias): <a href="https://krdict.korean.go.kr/spa" target="_blank" rel="noopener">Diccionario básico de coreano</a> (한국어기초사전) del Instituto Nacional de la Lengua Coreana, con licencia <a href="https://creativecommons.org/licenses/by-sa/2.0/kr/" target="_blank" rel="noopener">CC BY-SA 2.0 KR</a>.</p>
+    <p><b>Palabras propuestas por lectores:</b> de quien las envió, revisadas y aprobadas por Jhosed.</p>
+    <p><b>Letras:</b> <a href="fonts/OFL-Outfit.txt">Outfit</a> y <a href="fonts/OFL-Literata.txt">Literata</a>, con licencia SIL Open Font License 1.1.</p>
+    <p class="meta" id="ver"></p>
+    <h3 style="font-size:24px;margin:26px 0 10px">Privacidad y contacto</h3>
+    <p>Tus favoritos, historial, racha y récords se guardan solo en este dispositivo. No hay cuentas, anuncios ni rastreo. La página está alojada en GitHub Pages, que puede registrar tu dirección IP por seguridad.</p>
+    <p>Escríbenos a <a href="mailto:contacto@beltec.me">contacto@beltec.me</a>.</p>
+    <div class="soon"><b>Próximamente en Android: Toca y define.</b><p class="meta" style="margin:6px 0 0">Selecciona una palabra en cualquier app y verás su significado sin salir de ella.</p></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#buscar" data-v="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar</a>
+  <a href="#explorar" data-v="explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explorar</a>
+  <a href="#jugar" data-v="jugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="14" r="1" fill="currentColor"/></svg>Jugar</a>
+  <a href="#mis-palabras" data-v="mis-palabras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Mis palabras</a>
+</nav>
+<div class="modal" id="share" hidden role="dialog" aria-modal="true" aria-label="Compartir palabra"><div class="mbox">
+  <img id="shImg" alt="Imagen de la palabra para compartir">
+  <div class="row"><button class="pri" id="shGo" hidden>Compartir</button><button id="shSave">Guardar imagen</button><button id="shCopy">Copiar texto</button><button id="shX">Cerrar</button></div>
+  <p class="meta" id="shTip" style="font-size:14px;margin:12px 0 0">En el celular también puedes mantener presionada la imagen para guardarla o compartirla.</p>
+</div></div>
+<div class="modal" id="prop" hidden role="dialog" aria-modal="true" aria-label="Proponer palabra"><form class="mbox" id="pForm" novalidate>
+  <h3 style="font-size:26px;margin-bottom:6px">Proponer una palabra</h3>
+  <p class="meta" style="margin:0 0 14px;font-size:15px">Jhosed la revisa antes de que aparezca en el diccionario.</p>
+  <label class="fld"><span>Palabra</span><input id="pW" maxlength="40" required autocomplete="off"></label>
+  <label class="fld"><span>Qué significa</span><textarea id="pD" maxlength="300" required></textarea></label>
+  <div class="row" style="gap:10px;align-items:end">
+    <label class="fld" style="flex:1 1 150px"><span>Dónde se usa</span><select id="pT"><option>Manga · Japón</option><option>Manhwa · Corea</option><option>Novela china</option><option>Isekai</option><option>Juegos</option><option>Chat</option><option value="Jerga">Jerga de un país</option></select></label>
+    <label class="fld" style="flex:1 1 150px" id="pPw" hidden><span>País</span><select id="pP"></select></label>
+  </div>
+  <label class="fld"><span>Ejemplo (opcional)</span><input id="pE" maxlength="160" autocomplete="off"></label>
+  <label class="fld"><span>Dónde la viste (opcional)</span><input id="pO" maxlength="80" placeholder="Obra y capítulo" autocomplete="off"></label>
+  <label class="sw"><input type="checkbox" id="pV"> Es una palabra vulgar</label>
+  <label class="sw"><input type="checkbox" id="pOk"> Acepto que mi texto se use en el diccionario.</label>
+  <p class="meta" id="pMsg" style="font-size:14px;min-height:20px;margin:6px 0 10px" role="status"></p>
+  <div class="row"><button class="pri" id="pSend" type="submit">Enviar por correo</button><button type="button" id="pX">Cancelar</button></div>
+</form></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+CRÉDITOS DEL DICCIONARIO (mostrar en la app)
+
+Definiciones generales: Wikcionario en español (es.wiktionary.org), de sus autores.
+Licencia CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/deed.es
+Esta parte (wikcionario-base.json) se comparte con la misma licencia.
+
+Frases de ejemplo: Tatoeba (tatoeba.org), licencia CC BY 2.0 FR.
+Cada frase lleva su número y su autor: https://tatoeba.org/es/sentences/show/<id>
+
+Selección de las palabras más usadas: lista FrequencyWords de Hermit Dave (OpenSubtitles 2018).
+
+Palabras propias (propias.json): Jhosed. Escritas sin copiar de la RAE ni de diccionarios comerciales.
+
+Términos japoneses (escritura original y elección de entradas; las definiciones son de Jhosed): JMdict, Electronic Dictionary Research and Development Group (EDRDG), CC BY-SA 4.0.
+https://www.edrdg.org/jmdict/j_jmdict.html
+Términos coreanos (escritura original y elección de entradas; las definiciones son de Jhosed): 한국어기초사전 (Diccionario básico de coreano), Instituto Nacional de la Lengua Coreana (국립국어원), CC BY-SA 2.0 KR.
+https://krdict.korean.go.kr
