@@ -1,5 +1,7 @@
 # Pa'labra: diccionario pa' leer
 
+https://palabra.beltec.me
+
 Diccionario en español para lectores de manga, manhwa y novelas. Funciona sin internet y sin cuentas. Es hermano de [Pa'leer](https://leer.beltec.me/).
 
 ## Cómo está armado
